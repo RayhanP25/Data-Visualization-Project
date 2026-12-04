@@ -1,6 +1,5 @@
 const NAV_LINKS = [
   { label: 'Overview', page: 'home', href: 'index.html' },
-  { label: 'Method', page: 'method', href: 'method.html' },
   { label: 'Data source', page: 'data-source', href: 'data-source.html' },
 ];
 

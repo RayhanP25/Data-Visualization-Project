@@ -13,9 +13,147 @@
 </head>
 <body class="flex h-screen flex-col overflow-hidden bg-page font-sans">
   <div id="site-header" data-page="data-source"></div>
-  <main class="flex min-h-0 flex-1 flex-col">
-    <section class="flex min-h-0 flex-1 flex-col px-20 pt-[clamp(1.5rem,5vh,3.75rem)]">
+  <main class="min-h-0 flex-1 overflow-y-auto">
+    <section class="flex flex-col px-20 pt-[clamp(1.5rem,5vh,3.75rem)] pb-[clamp(2rem,6vh,4.5rem)]">
       <h1 class="text-[clamp(2.25rem,6.2vh,3.5rem)] font-bold leading-[1.2] text-ink">Data source</h1>
+      <p class="mt-[clamp(0.5rem,2vh,1.25rem)] max-w-3xl text-[clamp(1rem,2.2vh,1.125rem)] leading-7 text-muted">Hospitalisation counts come from the Bureau of Infrastructure and Transport Research Economics (BITRE), which sources its records from the Australian Institute of Health and Welfare (AIHW) National Hospital Morbidity Database. Population figures come from the Australian Bureau of Statistics (ABS).</p>
+
+      <div class="mt-[clamp(2rem,6vh,3.5rem)] flex items-center gap-3">
+        <h2 class="text-xl font-bold text-ink">Original datasets</h2>
+        <span class="rounded-full bg-header-line px-2.5 py-0.5 text-xs font-bold text-muted">5 files</span>
+      </div>
+      <div class="mt-4 overflow-hidden rounded-2xl border border-card-line bg-white">
+        <table class="w-full text-left text-[0.9375rem]">
+          <thead class="bg-page text-[0.75rem] font-bold uppercase tracking-wider text-muted">
+            <tr>
+              <th class="px-6 py-3.5 font-bold">File</th>
+              <th class="px-6 py-3.5 font-bold">What it contains</th>
+              <th class="px-6 py-3.5 font-bold">Source</th>
+              <th class="px-6 py-3.5 text-right font-bold">Download</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-header-line text-ink">
+            <tr>
+              <td class="px-6 py-4 font-mono text-[0.8125rem] font-bold">hospitalisation_injury_publication_sep2023.xlsx</td>
+              <td class="px-6 py-4 text-muted">National road crash hospitalisations, 2011–2021, including the raw AIHW records</td>
+              <td class="px-6 py-4"><a href="https://www.bitre.gov.au/resource/road-safety/hospitalised-injury" target="_blank" rel="noopener" class="font-bold text-accent hover:underline">BITRE</a></td>
+              <td class="px-6 py-4 text-right"><a href="data/raw/hospitalisation_injury_publication_sep2023.xlsx" download class="inline-flex items-center rounded-full border border-accent px-3.5 py-1.5 text-sm font-bold text-accent transition hover:bg-accent hover:text-white">XLSX</a></td>
+            </tr>
+            <tr>
+              <td class="px-6 py-4 font-mono text-[0.8125rem] font-bold">state-and-territory-hospitalisation-injury-publication-2023.xlsx</td>
+              <td class="px-6 py-4 text-muted">Hospitalisations broken down by state and territory</td>
+              <td class="px-6 py-4"><a href="https://www.bitre.gov.au/resource/road-safety/hospitalised-injury" target="_blank" rel="noopener" class="font-bold text-accent hover:underline">BITRE</a></td>
+              <td class="px-6 py-4 text-right"><a href="data/raw/state-and-territory-hospitalisation-injury-publication-2023.xlsx" download class="inline-flex items-center rounded-full border border-accent px-3.5 py-1.5 text-sm font-bold text-accent transition hover:bg-accent hover:text-white">XLSX</a></td>
+            </tr>
+            <tr>
+              <td class="px-6 py-4 font-mono text-[0.8125rem] font-bold">First-Nations-hospitalised-injuries-2023.xlsx</td>
+              <td class="px-6 py-4 text-muted">Road crash hospitalisations for First Nations Peoples</td>
+              <td class="px-6 py-4"><a href="https://www.bitre.gov.au/resource/road-safety/hospitalised-injury" target="_blank" rel="noopener" class="font-bold text-accent hover:underline">BITRE</a></td>
+              <td class="px-6 py-4 text-right"><a href="data/raw/First-Nations-hospitalised-injuries-2023.xlsx" download class="inline-flex items-center rounded-full border border-accent px-3.5 py-1.5 text-sm font-bold text-accent transition hover:bg-accent hover:text-white">XLSX</a></td>
+            </tr>
+            <tr>
+              <td class="px-6 py-4 font-mono text-[0.8125rem] font-bold">population.xlsx</td>
+              <td class="px-6 py-4 text-muted">Population figures used with hospitalisation counts to calculate rates</td>
+              <td class="px-6 py-4"><a href="https://www.abs.gov.au/" target="_blank" rel="noopener" class="font-bold text-accent hover:underline">ABS</a></td>
+              <td class="px-6 py-4 text-right"><a href="data/raw/population.xlsx" download class="inline-flex items-center rounded-full border border-accent px-3.5 py-1.5 text-sm font-bold text-accent transition hover:bg-accent hover:text-white">XLSX</a></td>
+            </tr>
+            <tr>
+              <td class="px-6 py-4 font-mono text-[0.8125rem] font-bold">abs_population_single_age_2011_2021.xlsx</td>
+              <td class="px-6 py-4 text-muted">Population by single year of age, 2011–2021, used to calculate rates by age group</td>
+              <td class="px-6 py-4"><a href="https://www.abs.gov.au/" target="_blank" rel="noopener" class="font-bold text-accent hover:underline">ABS</a></td>
+              <td class="px-6 py-4 text-right"><a href="data/raw/abs_population_single_age_2011_2021.xlsx" download class="inline-flex items-center rounded-full border border-accent px-3.5 py-1.5 text-sm font-bold text-accent transition hover:bg-accent hover:text-white">XLSX</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="mt-[clamp(2rem,6vh,3.5rem)] flex items-center gap-3">
+        <h2 class="text-xl font-bold text-ink">Processed CSV files</h2>
+        <span class="rounded-full bg-header-line px-2.5 py-0.5 text-xs font-bold text-muted">9 files</span>
+      </div>
+      <p class="mt-2 text-[0.9375rem] text-muted">These are the cleaned outputs exported by the KNIME workflows and used to draw each chart.</p>
+      <div class="mt-4 overflow-hidden rounded-2xl border border-card-line bg-white">
+        <table class="w-full text-left text-[0.9375rem]">
+          <thead class="bg-page text-[0.75rem] font-bold uppercase tracking-wider text-muted">
+            <tr>
+              <th class="px-6 py-3.5 font-bold">File</th>
+              <th class="px-6 py-3.5 font-bold">Used for</th>
+              <th class="px-6 py-3.5 text-right font-bold">Download</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-header-line text-ink">
+            <tr>
+              <td class="px-6 py-4 font-mono text-[0.8125rem] font-bold">Q1_Monthly.csv</td>
+              <td class="px-6 py-4 text-muted"><a href="q1.html" class="font-bold text-accent hover:underline">Q1</a> · Total hospitalisations by month</td>
+              <td class="px-6 py-4 text-right"><a href="data/processed/Q1_Monthly.csv" download class="inline-flex items-center rounded-full border border-accent px-3.5 py-1.5 text-sm font-bold text-accent transition hover:bg-accent hover:text-white">CSV</a></td>
+            </tr>
+            <tr>
+              <td class="px-6 py-4 font-mono text-[0.8125rem] font-bold">Q1_Season.csv</td>
+              <td class="px-6 py-4 text-muted"><a href="q1.html" class="font-bold text-accent hover:underline">Q1</a> · Total hospitalisations by season</td>
+              <td class="px-6 py-4 text-right"><a href="data/processed/Q1_Season.csv" download class="inline-flex items-center rounded-full border border-accent px-3.5 py-1.5 text-sm font-bold text-accent transition hover:bg-accent hover:text-white">CSV</a></td>
+            </tr>
+            <tr>
+              <td class="px-6 py-4 font-mono text-[0.8125rem] font-bold">Q2_Age_Gender.csv</td>
+              <td class="px-6 py-4 text-muted"><a href="q2.html" class="font-bold text-accent hover:underline">Q2</a> · Male and female hospitalisations by age group</td>
+              <td class="px-6 py-4 text-right"><a href="data/processed/Q2_Age_Gender.csv" download class="inline-flex items-center rounded-full border border-accent px-3.5 py-1.5 text-sm font-bold text-accent transition hover:bg-accent hover:text-white">CSV</a></td>
+            </tr>
+            <tr>
+              <td class="px-6 py-4 font-mono text-[0.8125rem] font-bold">Q2_Age_Gap.csv</td>
+              <td class="px-6 py-4 text-muted"><a href="q2.html" class="font-bold text-accent hover:underline">Q2</a> · Gender gap by age group</td>
+              <td class="px-6 py-4 text-right"><a href="data/processed/Q2_Age_Gap.csv" download class="inline-flex items-center rounded-full border border-accent px-3.5 py-1.5 text-sm font-bold text-accent transition hover:bg-accent hover:text-white">CSV</a></td>
+            </tr>
+            <tr>
+              <td class="px-6 py-4 font-mono text-[0.8125rem] font-bold">Q2_RoadUser_Gender.csv</td>
+              <td class="px-6 py-4 text-muted"><a href="q2.html" class="font-bold text-accent hover:underline">Q2</a> · Male and female hospitalisations by road user</td>
+              <td class="px-6 py-4 text-right"><a href="data/processed/Q2_RoadUser_Gender.csv" download class="inline-flex items-center rounded-full border border-accent px-3.5 py-1.5 text-sm font-bold text-accent transition hover:bg-accent hover:text-white">CSV</a></td>
+            </tr>
+            <tr>
+              <td class="px-6 py-4 font-mono text-[0.8125rem] font-bold">Q2_RoadUser_Gap.csv</td>
+              <td class="px-6 py-4 text-muted"><a href="q2.html" class="font-bold text-accent hover:underline">Q2</a> · Gender gap by road user</td>
+              <td class="px-6 py-4 text-right"><a href="data/processed/Q2_RoadUser_Gap.csv" download class="inline-flex items-center rounded-full border border-accent px-3.5 py-1.5 text-sm font-bold text-accent transition hover:bg-accent hover:text-white">CSV</a></td>
+            </tr>
+            <tr>
+              <td class="px-6 py-4 font-mono text-[0.8125rem] font-bold">road_user_changes_2011_2021.csv</td>
+              <td class="px-6 py-4 text-muted"><a href="q3.html" class="font-bold text-accent hover:underline">Q3</a> · Change in hospitalisations by road user, 2011 to 2021</td>
+              <td class="px-6 py-4 text-right"><a href="data/processed/road_user_changes_2011_2021.csv" download class="inline-flex items-center rounded-full border border-accent px-3.5 py-1.5 text-sm font-bold text-accent transition hover:bg-accent hover:text-white">CSV</a></td>
+            </tr>
+            <tr>
+              <td class="px-6 py-4 font-mono text-[0.8125rem] font-bold">question4.csv</td>
+              <td class="px-6 py-4 text-muted"><a href="q4.html" class="font-bold text-accent hover:underline">Q4</a> · Hospitalisation rate per 100,000 by age group and year</td>
+              <td class="px-6 py-4 text-right"><a href="data/processed/question4.csv" download class="inline-flex items-center rounded-full border border-accent px-3.5 py-1.5 text-sm font-bold text-accent transition hover:bg-accent hover:text-white">CSV</a></td>
+            </tr>
+            <tr>
+              <td class="px-6 py-4 font-mono text-[0.8125rem] font-bold">question5.csv</td>
+              <td class="px-6 py-4 text-muted"><a href="q5.html" class="font-bold text-accent hover:underline">Q5</a> · Actual vs predicted hospitalisations by road user</td>
+              <td class="px-6 py-4 text-right"><a href="data/processed/question5.csv" download class="inline-flex items-center rounded-full border border-accent px-3.5 py-1.5 text-sm font-bold text-accent transition hover:bg-accent hover:text-white">CSV</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="mt-[clamp(2rem,6vh,3.5rem)] flex items-center gap-3">
+        <h2 class="text-xl font-bold text-ink">Documentation and links</h2>
+      </div>
+      <div class="mt-4 grid grid-cols-3 gap-6">
+        <a href="https://www.bitre.gov.au/resource/road-safety/hospitalised-injury" target="_blank" rel="noopener" class="group flex flex-col rounded-2xl border border-card-line bg-white p-6 transition hover:border-accent">
+          <p class="text-[0.8125rem] font-bold text-accent">BITRE</p>
+          <h3 class="mt-2 text-lg font-bold text-ink">Hospitalised Injury</h3>
+          <p class="mt-2 text-[0.9375rem] leading-6 text-muted">Release page for the September 2023 hospitalised injury statistics, 2011–2021.</p>
+          <span class="mt-auto pt-5 text-sm font-bold text-accent group-hover:underline">Visit page →</span>
+        </a>
+        <a href="https://www.bitre.gov.au/sites/default/files/documents/hospitalised-injury-data-dictionary-september-2023.pdf" target="_blank" rel="noopener" class="group flex flex-col rounded-2xl border border-card-line bg-white p-6 transition hover:border-accent">
+          <p class="text-[0.8125rem] font-bold text-accent">PDF</p>
+          <h3 class="mt-2 text-lg font-bold text-ink">Data dictionary</h3>
+          <p class="mt-2 text-[0.9375rem] leading-6 text-muted">Defines how hospitalisations are counted, including inclusion rules and the AIHW data scope.</p>
+          <span class="mt-auto pt-5 text-sm font-bold text-accent group-hover:underline">Open document →</span>
+        </a>
+        <a href="https://www.aihw.gov.au/reports/injury/transport-accidents" target="_blank" rel="noopener" class="group flex flex-col rounded-2xl border border-card-line bg-white p-6 transition hover:border-accent">
+          <p class="text-[0.8125rem] font-bold text-accent">AIHW</p>
+          <h3 class="mt-2 text-lg font-bold text-ink">Injury in Australia: Transport accidents</h3>
+          <p class="mt-2 text-[0.9375rem] leading-6 text-muted">Australian Institute of Health and Welfare report on transport injury hospitalisations.</p>
+          <span class="mt-auto pt-5 text-sm font-bold text-accent group-hover:underline">Read report →</span>
+        </a>
+      </div>
     </section>
   </main>
   <script src="js/header.js"></script>
